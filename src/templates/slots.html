@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block title %}时段占用{% endblock %}
-{% block heading %}时段占用{% endblock %}
+{% block heading %}预约时段{% endblock %}
+{% block page_class %} page--schedule{% endblock %}
+{% block introduction %}<p>选择设备与日期，勾选连续的空闲时段。</p>{% endblock %}
 {% block content %}
 <form class="slot-filter" method="get" action="{{ url_for('catalog.slots') }}">
   <label>设备
@@ -14,23 +16,23 @@
   <label>日期
     <input type="date" name="date" value="{{ selected_date }}" required>
   </label>
-  <button type="submit">查看</button>
+  <button type="submit">查看时段</button>
 </form>
 {% if grid and grid.conflict_scope == "page" %}
 <section class="conflict-page" data-conflict-page="1" role="alert">
   <p class="alert">提交未完成：{{ error }}</p>
   <p class="hint">下方网格已按最新占用状态刷新；仍然可选的 slot 保留原勾选，请核对后重新提交。</p>
 </section>
-{% elif error %}<p class="alert">{{ error }}</p>{% endif %}
+{% elif grid and grid.conflict_scope == "cells" %}
+<section class="alert" role="alert">
+  <strong>所选时段已被占用或锁定</strong>
+  <p>本次预约未提交。时段表已更新，冲突的格子已标出，请重新选择空闲时段。</p>
+  <details><summary>查看冲突详情</summary>{{ error }}</details>
+</section>
+{% elif error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
 {% if grid %}
 <p class="hint">开放时间 {{ grid.open_start }}–{{ grid.open_end }}，每格 30 分钟。</p>
-<form class="booking-form" method="post" action="{{ url_for('bookings.create') }}">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <input type="hidden" name="equipment_id" value="{{ grid.equipment_id }}">
-  <input type="hidden" name="date" value="{{ grid.day }}">
-  {% with selectable_form=True %}{% include "_slot_grid.html" %}{% endwith %}
-  <button type="submit">提交预约</button>
-</form>
+
 <ul class="slot-legend">
   <li class="slot-key is-free">空闲</li>
   <li class="slot-key is-booked_by_self">我的预约</li>
@@ -39,6 +41,13 @@
   <li class="slot-key is-closed_past">已开始</li>
   <li class="slot-key is-closed_window">超出可约窗口</li>
 </ul>
+<form class="booking-form" method="post" action="{{ url_for('bookings.create') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="equipment_id" value="{{ grid.equipment_id }}">
+  <input type="hidden" name="date" value="{{ grid.day }}">
+  {% with selectable_form=True %}{% include "_slot_grid.html" %}{% endwith %}
+  <button type="submit">提交预约</button>
+</form>
 {% else %}
 <p class="hint">选择设备与日期后查看逐 slot 状态。</p>
 {% endif %}

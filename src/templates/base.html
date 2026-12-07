@@ -7,17 +7,35 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
 </head>
 <body>
+  {% set endpoint = request.endpoint or '' %}
   <header class="site-header">
-    <a class="brand" href="{{ url_for('auth.login_form') }}">实验室设备预约</a>
-    {% if g.get('user') %}
-    <nav class="site-nav">
-      <a href="{{ url_for('catalog.equipments') }}">设备清单</a>
-      <a href="{{ url_for('bookings.mine') }}">我的预约</a>
-    </nav>
-    {% endif %}
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('catalog.equipments' if g.get('user') else 'auth.login_form') }}">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        实验室设备预约
+      </a>
+      {% if g.get('user') %}
+      <nav class="site-nav" aria-label="主导航">
+        <a href="{{ url_for('catalog.equipments') }}"{% if endpoint == 'catalog.equipments' %} aria-current="page"{% elif endpoint == 'catalog.slots' or endpoint == 'bookings.create' %} class="nav-selected"{% endif %}>设备清单</a>
+        <a href="{{ url_for('bookings.mine') }}"{% if endpoint == 'bookings.mine' %} aria-current="page"{% endif %}>我的预约</a>
+        {% if g.user.role == 'admin' %}
+        <a href="{{ url_for('admin.week') }}"{% if endpoint == 'admin.week' %} aria-current="page"{% elif request.blueprint == 'admin' %} class="nav-selected"{% endif %}>管理台</a>
+        {% endif %}
+      </nav>
+      {% block sign_out %}
+      <form class="sign-out" method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">退出登录</button>
+      </form>
+      {% endblock %}
+      {% endif %}
+    </div>
   </header>
   <main class="page{% block page_class %}{% endblock %}">
-    <h1>{% block heading %}{% endblock %}</h1>
+    <header class="page-heading">
+      <h1>{% block heading %}{% endblock %}</h1>
+      {% block introduction %}{% endblock %}
+    </header>
     {% block content %}{% endblock %}
   </main>
 </body>

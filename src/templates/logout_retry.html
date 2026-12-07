@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}退出登录{% endblock %}
+{% block heading %}退出登录{% endblock %}
+{% block page_class %} page--auth{% endblock %}
+{% block sign_out %}{% endblock %}
+{% block content %}
+<p class="alert" role="alert">{{ error }}</p>
+<form method="post" action="{{ url_for('auth.logout') }}" class="stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">退出登录</button>
+</form>
+{% endblock %}

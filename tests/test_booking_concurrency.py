@@ -709,3 +709,34 @@ def test_no_in_process_lock_and_no_ignore_or_replace():
         for token in FORBIDDEN_LOCKS:
             assert token not in lowered, f"{path} 出现进程内锁：{token}"
     assert "BEGIN IMMEDIATE" in sources[Path("src/data/tx.py")]
+
+
+@pytest.mark.parametrize("rotate_form_token", [False, True])
+def test_booking_from_open_page_refreshes_slot_taken_by_another_student(
+    app, db_path, rotate_form_token
+):
+    seed_equipment(db_path)
+    student = login_student(app, "2025001")
+    other = login_student(app, "2025002")
+    day = day_after(1)
+    slot = slot_group_of(day, "11:00", 1)[0]
+    page_path = f"/slots?equipment_id=E1&date={day}"
+    page = student.get(page_path).get_data(as_text=True)
+    assert re.search(rf'data-state="free" data-slot="{re.escape(slot)}"', page)
+    form_token = CSRF_PATTERN.search(page).group(1)
+
+    if rotate_form_token:
+        assert login(student, "2025001").status_code == 303
+    assert post_booking(other, day=day, slots=[slot]).status_code == 303
+    before = counts(db_path)
+
+    response = student.post(
+        "/bookings",
+        data={"equipment_id": "E1", "date": day, "slot": slot, "csrf_token": form_token},
+    )
+    body = response.get_data(as_text=True)
+    assert response.status_code == (400 if rotate_form_token else 409)
+    assert re.search(rf'data-state="booked_by_other" data-slot="{re.escape(slot)}"', body)
+    assert f'name="slot" value="{slot}"' not in body
+    assert ("时段表已更新" if rotate_form_token else "所选时段已被占用") in body
+    assert counts(db_path) == before

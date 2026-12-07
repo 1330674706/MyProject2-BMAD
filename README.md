@@ -129,8 +129,6 @@ python -m pytest -q tests --basetemp=pytest_tmp_run -p no:cacheprovider
 
 ## 演示
 
-10 分钟录屏，`demo/` 下（或见提交说明）。三段：
+[系统操作录屏（7 分 23 秒）](https://github.com/1330674706/MyProject2-BMAD/releases/tag/demo-2026-12-07)
 
-1. 2 分钟并发：两个浏览器同时抢同一 slot，一个 303 一个 409，数据库里只有一行。
-2. 2 分钟溯源：挑一条 FR，从 PRD §11 走到 ADR、Story、测试文件。
-3. 6 分钟决策日志：逐条讲否决了什么、为什么、后来证明对不对。
+录屏文件 demo.mp4 位于发布页的 Assets 中。

@@ -16,7 +16,7 @@
 | 成员 | 交付内容 | 占比 |
 | --- | --- | --- |
 | 郑李林 | `product-brief.md`、`PRD.md`、`architecture.md`、`epics.md`、`project-context.md`、`sprint-status.yaml`；`decision-log.md` 15 条（7 条否决）；`src/` 与 `tests/` 全部代码与 209 条测试；实验 A 的 X/Y 对照、实验 B 的影响分析；`retrospective.md` | 50% |
-| 吴金宝 | BMB（BMad Builder）自定义工作流的 skill 编写与动机/效果说明（加分项）；10 分钟演示录屏；GitHub 仓库发布与协作提交；全部交付文档校对与提交前检查 | 50% |
+| 吴金宝 | BMB（BMad Builder）自定义工作流的 skill 编写与动机/效果说明（加分项）；演示录屏（7 分 23 秒，GitHub Release 附件）；GitHub 仓库发布与协作提交；全部交付文档校对与提交前检查 | 50% |
 
 ## 3. 郑李林的产出
 
@@ -34,8 +34,8 @@
 
 | 阶段 | 产出 | 核验方式 |
 | --- | --- | --- |
-| 加分项 | BMB（BMad Builder）自定义工作流的 `SKILL.md`，附动机、做法与实际效果 | 仓库内该 skill 目录；对应提交 |
-| 演示 | 10 分钟录屏：登录、查看格子、预约、并发冲突、取消、管理员改单、锁定、CSV 导出 | 视频文件；`README.md` 演示章节 |
+| 加分项 | BMB（BMad Builder）自定义工作流 `lab-story-card-guard`，附动机、做法与实测效果 | `.agents/skills/lab-story-card-guard/`、`evidence/bonus-story-card-guard-check.md`；提交 `ea6bc8c` |
+| 演示 | 录屏 7 分 23 秒：登录、查看格子、预约、并发冲突、取消、管理员改单、锁定、CSV 导出 | GitHub Release 附件 `demo.mp4`；`README.md` 演示章节 |
 | 发布 | GitHub 仓库、协作者提交、最终提交检查 | 仓库地址；`git shortlog -sn` |
 | 校对 | 全部交付文档的通读校对与提交清单核对 | 校对后的提交记录 |
 

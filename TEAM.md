@@ -15,7 +15,7 @@
 
 | 成员 | 交付内容 | 占比 |
 | --- | --- | --- |
-| 郑李林 | `product-brief.md`、`PRD.md`、`architecture.md`、`epics.md`、`project-context.md`、`sprint-status.yaml`；`decision-log.md` 15 条（7 条否决）；`src/` 与 `tests/` 全部代码与 209 条测试；实验 A 的 X/Y 对照、实验 B 的影响分析；`retrospective.md` | 50% |
+| 郑李林 | `product-brief.md`、`PRD.md`、`architecture.md`、`epics.md`、`project-context.md`、`sprint-status.yaml`；`decision-log.md` 15 条（7 条否决）；`src/` 与 `tests/` 全部代码与 213 条测试；实验 A 的 X/Y 对照、实验 B 的影响分析；`retrospective.md` | 50% |
 | 吴金宝 | BMB（BMad Builder）自定义工作流的 skill 编写与动机/效果说明（加分项）；演示录屏（7 分 23 秒，GitHub Release 附件）；GitHub 仓库发布与协作提交；全部交付文档校对与提交前检查 | 50% |
 
 ## 3. 郑李林的产出
@@ -25,7 +25,7 @@
 | 分析 | `product-brief.md` | 文件本身；`decision-log.md` D-001 |
 | 规划 | `PRD.md`（FR-1..FR-8、NFR-1..NFR-4、§11 溯源表） | 文件本身；D-010 改 FR-4 窗口语义 |
 | 方案 | `architecture.md`（5 条 ADR）、`epics.md`（3 Epic / 12 Story / 88 条 AC）、`project-context.md`（R1–R8）、`sprint-status.yaml` | 文件本身；D-002、D-003、D-016 |
-| 实施 | `src/` 与 `tests/`，209 条测试通过 | `git log --oneline --grep="story"` |
+| 实施 | `src/` 与 `tests/`，213 条测试通过 | `git log --oneline --grep="story"` |
 | 复审与裁决 | 15 条决策记录，7 条是否决或实质修改 AI 建议 | `decision-log.md`；`evidence/` 下对话截图 |
 | 实验 | 实验 A 的 X/Y 对照与记录、实验 B 的影响分析 | `experiment-A-record.md`、`experiment-B-impact.md` |
 | 复盘 | `retrospective.md` | 文件本身；D-017 封版裁定 |

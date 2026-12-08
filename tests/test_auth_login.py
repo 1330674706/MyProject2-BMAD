@@ -443,3 +443,46 @@ def test_login_and_logout_rotate_csrf_token(client, db_path):
     logout = client.post("/logout", data={"csrf_token": before_logout})
     assert logout.status_code == 303
     assert csrf_cookie(client) != before_logout
+
+
+def test_stale_login_form_can_retry_and_reports_wrong_password(client):
+    assert register(client, "2025001", PLAINTEXT).status_code == 303
+    stale_token = csrf_token(client, "/login")
+    assert login(client, "2025001", PLAINTEXT).status_code == 303
+
+    stale = client.post(
+        "/login",
+        data={"student_no": "2025001", "password": "wrong-password", "csrf_token": stale_token},
+    )
+    assert stale.status_code == 400
+    body = stale.get_data(as_text=True)
+    assert "请重新输入密码后提交" in body
+    assert 'value="2025001"' in body
+    assert "wrong-password" not in body
+    retry_token = CSRF_PATTERN.search(body).group(1)
+
+    wrong = client.post(
+        "/login",
+        data={"student_no": "2025001", "password": "wrong-password", "csrf_token": retry_token},
+    )
+    assert wrong.status_code == 401
+    assert "学号或密码不正确" in wrong.get_data(as_text=True)
+
+
+def test_stale_logout_form_recovers_without_ending_session(client):
+    assert register(client, "2025001", PLAINTEXT).status_code == 303
+    stale_token = csrf_token(client, "/login")
+    assert login(client, "2025001", PLAINTEXT).status_code == 303
+
+    response = client.post("/logout", data={"csrf_token": stale_token})
+    assert response.status_code == 400
+    assert has_session_cookie(client)
+    assert response.cache_control.no_store
+    body = response.get_data(as_text=True)
+    assert "请再次点击退出登录" in body
+    retry_token = CSRF_PATTERN.search(body).group(1)
+    logout = client.post("/logout", data={"csrf_token": retry_token})
+    assert logout.status_code == 303
+    assert logout.headers["Location"] == "/login"
+    assert not has_session_cookie(client)
+    assert login(client, "2025001", PLAINTEXT).status_code == 303

@@ -15,6 +15,12 @@ from src.web.errors import render_error
 bp = Blueprint("auth", __name__)
 
 
+@bp.after_request
+def prevent_cached_auth_forms(response):
+    response.cache_control.no_store = True
+    return response
+
+
 def _resolve_user():
     user = auth_service.current_user(get_db(), uid=session.get("uid"), pv=session.get("pv"))
     if user is None:
@@ -69,15 +75,24 @@ def login_form():
 
 @bp.post("/login")
 def login_submit():
-    validate_csrf()
+    student_no = request.form.get("student_no", "")
+    try:
+        validate_csrf()
+    except Validation:
+        return render_error(
+            Validation("登录表单已更新，请重新输入密码后提交。"),
+            "login.html",
+            student_no=student_no,
+        )
+
     try:
         user = auth_service.login(
             get_db(),
-            student_no=request.form.get("student_no"),
+            student_no=student_no,
             password=request.form.get("password"),
         )
     except Unauthorized as error:
-        return render_error(error, "login.html")
+        return render_error(error, "login.html", student_no=student_no)
 
     session.clear()
     session.permanent = True
@@ -91,7 +106,14 @@ def login_submit():
 @bp.post("/logout")
 @login_required
 def logout():
-    validate_csrf()
+    try:
+        validate_csrf()
+    except Validation:
+        return render_error(
+            Validation("退出表单已更新，请再次点击退出登录。"),
+            "logout_retry.html",
+        )
+
     session.clear()
     rotate_csrf_token()
     return redirect(url_for("auth.login_form"), code=303)

@@ -41,7 +41,7 @@ python -m src.serve    # 起服务，默认 0.0.0.0:5000
 python -m pytest -q tests --basetemp=pytest_tmp_run -p no:cacheprovider
 ```
 
-当前 209 passed。`--basetemp` 是因为本机 `%TEMP%` 有 ACL 限制，不加会在建临时目录时失败。
+当前 213 passed。`--basetemp` 是因为本机 `%TEMP%` 有 ACL 限制，不加会在建临时目录时失败。
 
 ## 目录
 

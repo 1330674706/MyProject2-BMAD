@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 {% block title %}登录{% endblock %}
 {% block heading %}登录{% endblock %}
+{% block page_class %} page--auth{% endblock %}
+{% block introduction %}<p>登录后查看设备时段并提交预约。</p>{% endblock %}
 {% block content %}
 {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
 <form method="post" action="{{ url_for('auth.login_submit') }}" class="stack">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <label>学号<input type="text" name="student_no" required autocomplete="username"></label>
+  <label>学号或管理员账号<input type="text" name="student_no" value="{{ student_no|default('') }}" required autocomplete="username"></label>
   <label>密码<input type="password" name="password" required autocomplete="current-password"></label>
   <button type="submit">登录</button>
 </form>

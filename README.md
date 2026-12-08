@@ -4,6 +4,12 @@
 
 BMAD 课程作业，3 Epic / 12 Story，两人 4 周。
 
+> **人机交互记录在哪**
+> - 对话截图：`evidence/`，17 张，命名 `D-编号_日期_内容.png`，每张对应 `decision-log.md` 里的一条决策；同目录另有 4 份并发测试与变异自检输出。
+> - 逐条索引：见下方「证据索引」一节，一行一张图，写明它证明的是哪条决策。
+> - 每个 Story 的评审、逐条裁定与未修理由：`_bmad-output/implementation-artifacts/spec-*.md` 的 Review Triage Log。
+> - 系统演示：7 分 23 秒录屏，见「演示」一节。
+
 ## 怎么跑起来
 
 需要 Python 3.12 及以上（本次在 3.13.9 上验过），不装数据库，不装 Node。
